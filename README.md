@@ -27,7 +27,7 @@ The robot separates real-time control from perception and planning:
 
 - **Firmware (my main part):** incremental PID, Ackermann bicycle-model steering, 50 Hz control
   loop, 500 ms communication watchdog.
-- **Custom UART protocol instead of `rosserial`:** the F103 did not have the resources for it, so
+- **Custom integer UART protocol:** floating-point text occasionally arrived empty or corrupted, so
   all quantities are sent as integers ×1000 and parsed by hand on the MCU
   ([`docs/protocol.md`](docs/protocol.md)).
 - **Result on the real robot:** straight-line speed error below 2.5% at 0.1, 0.3, and 0.5 m/s;
@@ -111,6 +111,12 @@ Recorded datasets (rosbags, maps) are not included.
 See [`docs/SETUP.md`](docs/SETUP.md). The unit tests run without ROS (needs `numpy`, `pyyaml`, `pytest`;
 260 passed, 2 skipped on 2026-10-11):
 `PYTHONPATH=ros2_ws/src/stm32_bridge python -m pytest ros2_ws/src/stm32_bridge/test/`.
+
+## Related project: HQ
+
+My personal automation system: scheduled health checks on a 24-hour host, a task queue with approval and
+time limits, and a lock designed to stop two computers from running the same task. The source is private;
+the design is described in [`docs/hq-overview.md`](docs/hq-overview.md) (Chinese).
 
 ## License
 
